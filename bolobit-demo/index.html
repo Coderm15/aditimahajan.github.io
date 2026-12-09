@@ -196,6 +196,7 @@ legend { padding: 0; display: grid; gap: 6px; margin-bottom: 4px; font-weight: 5
   display: inline-block; padding: 8px 14px; border-radius: var(--r-md); border: 1px solid var(--b2);
   background: var(--s2); font-size: var(--fs-small); color: var(--text-2);
 }
+.answers-locked .opt input { cursor: default; }
 .opt input:checked + span { background: var(--coral-wash); border-color: var(--coral); color: var(--text); }
 .opt input:focus-visible + span { outline: 2px solid var(--coral-text); outline-offset: 2px; }
 .sees { display: grid; gap: 16px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 76px); }
@@ -395,7 +396,7 @@ footer { border-top: 1px solid var(--b1); padding-block: 20px 28px; color: var(-
   </div>
 
   <div class="promise" aria-label="What BoloBit does for you">
-    <div><span class="stage-tag">Design</span><span class="verb">Describe it<span>.</span></span><p>Write one sentence about what you need to learn. BoloBit drafts the whole survey in under a minute, for you to review, every question tagged with what it measures.</p></div>
+    <div><span class="stage-tag">Design</span><span class="verb">Describe it<span>.</span></span><p>Answer three short questions about what you need to learn. BoloBit drafts the whole survey in under a minute, for you to review, every question tagged with what it measures.</p></div>
     <div><span class="stage-tag">Launch</span><span class="verb">Launch it<span>.</span></span><p>Share it by link, QR code or short code. Customers answer on any device, no account needed.</p></div>
     <div><span class="stage-tag">Act</span><span class="verb">Act on it<span>.</span></span><p>When it closes, the analysis is done: who is at risk, why, and the next step for each account, by name.</p></div>
   </div>
@@ -428,7 +429,7 @@ footer { border-top: 1px solid var(--b1); padding-block: 20px 28px; color: var(-
   </div>
   <p class="footnote">Same three questions on both sides. The difference is what gets stored at design time: BoloBit records what each question is for, checks every answer against it, then reads the three signals together per customer. A customer who stays silent leaves no negative text, so a tool that only reads tone has nothing to flag.</p>
 
-  <div class="pager"><span></span><a class="btn primary" href="#design">Design a survey in one sentence <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+  <div class="pager"><span></span><a class="btn primary" href="#design">Design a survey from a short brief <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
 </section>
 
 <!-- ───────────── 2. DESIGN ───────────── -->
@@ -488,17 +489,20 @@ footer { border-top: 1px solid var(--b1); padding-block: 20px 28px; color: var(-
 <section class="view" id="v-respond" data-view="respond" aria-labelledby="h-respond" hidden>
   <div class="view-head">
     <span class="stage-tag">Every answer, read for you</span>
-    <h2 id="h-respond">Answer as a customer and watch what each tool concludes</h2>
-    <p>Change any answer. On the left, what the customer sees. On the right, what a sentiment-only tool reports and what BoloBit reports for the same answers.</p>
+    <h2 id="h-respond">Pick a customer and see what each tool concludes</h2>
+    <p>Each sample customer answered the same three questions. On the left, their answers. On the right, what a sentiment-only tool reports and what BoloBit reports for the same answers.</p>
   </div>
   <div class="presets" role="group" aria-label="Example customers">
     <button class="preset" type="button" data-preset="silent">Northwind Logistics</button>
     <button class="preset" type="button" data-preset="vocal">Arden Labs</button>
     <button class="preset" type="button" data-preset="expansion">Pellucid Health</button>
     <button class="preset" type="button" data-preset="critical">Halvorsen Freight</button>
+    <button class="preset" type="button" data-preset="watch">Calder Print</button>
+    <button class="preset" type="button" data-preset="stable">Birchwood Vets</button>
   </div>
   <div class="respond">
-    <form class="card" id="resp-form" aria-label="Survey answers">
+    <form class="card" id="resp-form" aria-label="Survey answers of the selected customer">
+      <fieldset class="answers-locked" disabled style="display:contents">
       <fieldset>
         <legend><span class="chip s">Sentiment</span>Overall, how satisfied are you with the product?</legend>
         <div class="opts">
@@ -523,6 +527,7 @@ footer { border-top: 1px solid var(--b1); padding-block: 20px 28px; color: var(-
           <label class="opt"><input type="radio" name="int" id="int-unsure" value="unsure"><span>Not sure yet</span></label>
           <label class="opt"><input type="radio" name="int" id="int-no" value="no"><span>Probably not</span></label>
         </div>
+      </fieldset>
       </fieldset>
     </form>
 
@@ -789,12 +794,14 @@ footer { border-top: 1px solid var(--b1); padding-block: 20px 28px; color: var(-
     return '<div class="cov-row"><span class="chip ' + k + '">' + CHIP[k][1] + '</span><div class="bar"><span style="width:' + pct + '%;background:' + COLORS[k] + '"></span></div><span class="v num">' + pct + '% · ' + TARGET[k] + '%</span></div>';
   }).join('') + '<div class="cov-row"><span></span><span class="label" style="font-size:12px">this survey · suggested</span><span></span></div>';
 
-  /* ── Step 3: one respondent (exact cohort rule, first match wins) ── */
+  /* ── Step 3: sample customers (fixed sample outcomes; no scoring logic in this page) ── */
   var PRESETS = {
-    silent: { sent: 'neutral', beh: 'rarely', int: 'unsure' },
-    vocal: { sent: 'unhappy', beh: 'daily', int: 'unsure' },
-    expansion: { sent: 'happy', beh: 'daily', int: 'yes' },
-    critical: { sent: 'unhappy', beh: 'never', int: 'no' }
+    silent: { sent: 'neutral', beh: 'rarely', int: 'unsure', flags: [0, 1, 1], cohort: 'silent' },
+    vocal: { sent: 'unhappy', beh: 'daily', int: 'unsure', flags: [1, 0, 1], cohort: 'vocal' },
+    expansion: { sent: 'happy', beh: 'daily', int: 'yes', flags: [0, 0, 0], cohort: 'expansion' },
+    critical: { sent: 'unhappy', beh: 'never', int: 'no', flags: [1, 1, 1], cohort: 'critical' },
+    watch: { sent: 'neutral', beh: 'weekly', int: 'unsure', flags: [0, 0, 1], cohort: 'watch' },
+    stable: { sent: 'neutral', beh: 'weekly', int: 'yes', flags: [0, 0, 0], cohort: 'stable' }
   };
   var COHORT = {
     critical: { name: 'Critical', note: 'Executive outreach within 48 hours.', color: 'var(--red)', text: '#F08886' },
@@ -804,24 +811,10 @@ footer { border-top: 1px solid var(--b1); padding-block: 20px 28px; color: var(-
     expansion: { name: 'Expansion', note: 'Route to sales for upsell or referral.', color: 'var(--green)', text: 'var(--green-text)' },
     stable: { name: 'Stable', note: 'No action. Monitor next cycle.', color: 'var(--chrome)', text: 'var(--text-2)' }
   };
-  function classify(a) {
-    var unhappy = a.sent === 'unhappy';
-    var diseng = a.beh === 'rarely' || a.beh === 'never';
-    var waver = a.int === 'unsure' || a.int === 'no';
-    var positive = a.int === 'yes';
-    var c;
-    if (unhappy && diseng && waver) c = 'critical';
-    else if (diseng && waver && !unhappy) c = 'silent';
-    else if (unhappy && waver && !diseng) c = 'vocal';
-    else if (waver && !unhappy && !diseng) c = 'watch';
-    else if (!unhappy && !diseng && !waver && positive) c = 'expansion';
-    else c = 'stable';
-    return { unhappy: unhappy, diseng: diseng, waver: waver, cohort: c };
-  }
   var form = document.getElementById('resp-form');
   function read() {
-    var d = new FormData(form);
-    return { sent: d.get('sent'), beh: d.get('beh'), int: d.get('int') };
+    var p = PRESETS[current];
+    return { sent: p.sent, beh: p.beh, int: p.int };
   }
   function setFlag(id, on) {
     var el = document.getElementById(id);
@@ -829,7 +822,7 @@ footer { border-top: 1px solid var(--b1); padding-block: 20px 28px; color: var(-
     el.textContent = on ? 'yes' : 'no';
   }
   function render() {
-    var a = read(), r = classify(a), c = COHORT[r.cohort];
+    var a = read(), p = PRESETS[current], r = { unhappy: !!p.flags[0], diseng: !!p.flags[1], waver: !!p.flags[2], cohort: p.cohort }, c = COHORT[r.cohort];
     setFlag('f-unhappy', r.unhappy); setFlag('f-diseng', r.diseng); setFlag('f-waver', r.waver);
     var classic = a.sent === 'unhappy' ? 'Dissatisfied' : (a.sent === 'happy' ? 'Satisfied' : 'Satisfied (neutral)');
     document.getElementById('classic-out').textContent = classic;
@@ -841,18 +834,18 @@ footer { border-top: 1px solid var(--b1); padding-block: 20px 28px; color: var(-
     document.getElementById('bb-note').textContent = c.note;
     document.getElementById('gap-callout').hidden = !(r.cohort === 'silent');
     document.querySelectorAll('.preset').forEach(function (b) {
-      var p = PRESETS[b.dataset.preset];
-      b.setAttribute('aria-pressed', String(p.sent === a.sent && p.beh === a.beh && p.int === a.int));
+      b.setAttribute('aria-pressed', String(b.dataset.preset === current));
     });
   }
-  function apply(p) {
+  var current = 'silent';
+  function apply(key) {
+    current = key; var p = PRESETS[key];
     ['sent', 'beh', 'int'].forEach(function (k) { form.querySelector('input[name="' + k + '"][value="' + p[k] + '"]').checked = true; });
     render();
   }
-  form.addEventListener('change', render);
   form.addEventListener('submit', function (e) { e.preventDefault(); });
-  document.querySelectorAll('.preset').forEach(function (b) { b.addEventListener('click', function () { apply(PRESETS[b.dataset.preset]); }); });
-  apply(PRESETS.silent);
+  document.querySelectorAll('.preset').forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.preset); }); });
+  apply('silent');
 
   /* ── Step 4: cohorts with named sample accounts ── */
   var GROUPS = [
