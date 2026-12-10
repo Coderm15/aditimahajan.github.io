@@ -1942,6 +1942,40 @@
 
         window.addEventListener('scroll', updateActiveNav, { passive: true });
         updateActiveNav();
+        // Visit analytics: named events for the actions that matter in a job search (Google Analytics 4)
+        (function () {
+            if (typeof gtag !== 'function') return;
+            const studies = {
+                'Product_and_Technology_Architecture': 'Product & Technology Architecture',
+                'Trustworthy_AI_Survey_Generation': 'Trustworthy AI Survey Generation',
+                'SBI_Intelligence_and_ML_Engine': 'SBI Intelligence & ML Engine',
+                'Product_Decisions_and_Tradeoffs': 'Product Decisions & Trade-offs'
+            };
+            function classify(a) {
+                const href = a.getAttribute('href') || '';
+                if (href.indexOf('case-studies/') !== -1) {
+                    const key = Object.keys(studies).find(k => href.indexOf(k) !== -1);
+                    return ['case_study_open', { case_study: studies[key] || href }];
+                }
+                if (href.indexOf('Aditi_Mahajan_Resume.pdf') !== -1) return ['resume_download', {}];
+                if (href.indexOf('bolobit-demo') !== -1) return ['demo_open', {}];
+                if (href.indexOf('bolobit.io') !== -1) return ['live_product_open', {}];
+                if (href.indexOf('mailto:') === 0) return ['contact_email', {}];
+                if (href.indexOf('calendly.com') !== -1) return ['schedule_call', {}];
+                if (href.indexOf('linkedin.com') !== -1) return ['linkedin_open', {}];
+                if (a.closest('.hero-stats')) return ['highlight_click', { highlight: (a.querySelector('.stat-label') || a).textContent.trim() }];
+                if (href === '#bolobit-case-studies') return ['case_studies_jump', {}];
+                return null;
+            }
+            document.addEventListener('click', function (e) {
+                const a = e.target.closest('a[href]');
+                if (!a) return;
+                const hit = classify(a);
+                if (!hit) return;
+                const params = Object.assign({ link_text: a.textContent.trim().replace(/\s+/g, ' ').slice(0, 100) }, hit[1]);
+                gtag('event', hit[0], params);
+            });
+        })();
     </script>
 </body>
 </html>

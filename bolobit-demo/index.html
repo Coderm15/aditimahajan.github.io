@@ -2,6 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VW2VT2EJGY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VW2VT2EJGY');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="BoloBit interactive demo: know which customers are at risk, and why, before renewal. Sample data.">
 <title>BoloBit Demo: who is at risk, and why, from your first survey</title>
@@ -910,5 +917,16 @@ footer { border-top: 1px solid var(--b1); padding-block: 20px 28px; color: var(-
 })();
 </script>
 
+<script>
+  (function () {
+    document.addEventListener('click', function (e) {
+      if (typeof gtag !== 'function') return;
+      var p = e.target.closest('.preset');
+      if (p) { gtag('event', 'demo_sample_customer', { sample: p.dataset.preset }); return; }
+      var a = e.target.closest('a[href]');
+      if (a && (a.getAttribute('href') || '').indexOf('bolobit.io') !== -1) gtag('event', 'live_product_open', { source: 'demo' });
+    });
+  })();
+</script>
 </body>
 </html>
