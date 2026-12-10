@@ -362,6 +362,10 @@ footer { border-top: 1px solid var(--b1); padding-block: 20px 28px; color: var(-
 .quality-line { display: grid; gap: 4px; padding-top: 14px; border-top: 1px solid var(--b1); }
 .quality-line p { color: var(--text); }
 .ask .label + .ask-input, .ask .ask-input + .label { margin-top: 4px; }
+#draft-view[hidden], #ask-card[hidden] { display: none !important; }
+.draft-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 16px; scroll-margin-top: 96px; }
+.draft-head h3 { margin-top: 6px; outline: none; }
+#draft-view { scroll-margin-top: 96px; }
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BoloBit">
@@ -446,7 +450,7 @@ footer { border-top: 1px solid var(--b1); padding-block: 20px 28px; color: var(-
     <h2 id="h-design">One sentence in, a ready-to-send survey out</h2>
     <p>You don't write questions from scratch. Say what you want to learn and BoloBit drafts the survey, tags each question with the signal it measures, and has it ready to launch. Select a question to see why it was tagged that way.</p>
   </div>
-  <div class="card ask">
+  <div class="card ask" id="ask-card">
     <span class="label coral">Let BoloBit do the heavy lifting · Generate from prompt</span>
     <label class="label" for="ask-input">1. What is this survey for?</label>
     <input class="ask-input" id="ask-input" type="text" value="Find out which customers might not renew next quarter, and why" readonly>
@@ -457,7 +461,15 @@ footer { border-top: 1px solid var(--b1); padding-block: 20px 28px; color: var(-
       <input class="ask-input" id="ask-group" type="text" value="Account admins at our B2B customers · about 40" readonly>
       <button class="btn primary" type="button" id="draft-btn">Generate survey</button>
     </div>
-    <span class="ask-note" id="draft-note">Sample prompt. The five questions below are what BoloBit drafted from it, in under a minute, for you to review.</span>
+    <span class="ask-note" id="draft-note">Sample prompt. Select Generate survey to open the draft BoloBit writes from it.</span>
+  </div>
+  <div id="draft-view" hidden>
+  <div class="draft-head">
+    <div>
+      <span class="label coral">Survey builder · your draft</span>
+      <h3 id="draft-title" tabindex="-1">5 questions, each tagged with what it measures. Review, then launch.</h3>
+    </div>
+    <button class="btn" type="button" id="edit-prompt">Edit prompt</button>
   </div>
   <div class="builder">
     <div id="qlist" role="group" aria-label="Survey questions"></div>
@@ -471,7 +483,7 @@ footer { border-top: 1px solid var(--b1); padding-block: 20px 28px; color: var(-
       <div class="card coverage">
         <span class="label">Coverage of this survey</span>
         <div id="coverage"></div>
-        <p class="footnote">Suggested mix 40 / 35 / 25. A guideline, not a requirement: no survey is rejected for its mix.</p>
+        <p class="footnote">BoloBit suggests a balance of sentiment, behaviour and intent questions, so every customer is read on all three. A guideline, not a rule: no survey is rejected for its mix.</p>
       </div>
     </div>
   </div>
@@ -485,6 +497,7 @@ footer { border-top: 1px solid var(--b1); padding-block: 20px 28px; color: var(-
       <div class="channel"><span class="k">Email invites</span><span class="v">Coming soon</span></div>
     </div>
     <p class="ready"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Respondents answer on any device with no account. Results build up as answers arrive.</p>
+  </div>
   </div>
   <div class="pager">
     <a class="btn" href="#why"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>Back</a>
@@ -781,25 +794,33 @@ footer { border-top: 1px solid var(--b1); padding-block: 20px 28px; color: var(-
     document.getElementById('ex-why').textContent = QS[i].why;
   }
   pick(4);
-  document.getElementById('draft-btn').addEventListener('click', function () {
-    var cards = qlist.querySelectorAll('.qcard');
-    cards.forEach(function (c) { c.style.opacity = '0.25'; });
-    document.getElementById('draft-note').textContent = 'Drafting from your sentence…';
-    cards.forEach(function (c, i) {
-      setTimeout(function () {
-        c.style.opacity = '';
-        if (i === cards.length - 1) document.getElementById('draft-note').textContent = 'Drafted: 5 questions, each tagged with the signal it measures. Ready to launch.';
-      }, 220 * (i + 1));
-    });
+  /* Generate survey opens the draft in the builder, as in the product: the prompt form gives way to the builder view. */
+  var draftBtn = document.getElementById('draft-btn'), askCard = document.getElementById('ask-card'), draftView = document.getElementById('draft-view');
+  draftBtn.addEventListener('click', function () {
+    draftBtn.disabled = true; draftBtn.textContent = 'Drafting…';
+    document.getElementById('draft-note').textContent = 'Drafting from your answers…';
+    setTimeout(function () {
+      askCard.hidden = true; draftView.hidden = false;
+      draftBtn.disabled = false; draftBtn.textContent = 'Generate survey';
+      document.getElementById('draft-note').textContent = 'Sample prompt. Select Generate survey to open the draft BoloBit writes from it.';
+      var cards = qlist.querySelectorAll('.qcard');
+      cards.forEach(function (c, i) { c.style.opacity = '0'; setTimeout(function () { c.style.opacity = ''; }, 140 * (i + 1)); });
+      draftView.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      document.getElementById('draft-title').focus({ preventScroll: true });
+    }, 1100);
+  });
+  document.getElementById('edit-prompt').addEventListener('click', function () {
+    draftView.hidden = true; askCard.hidden = false;
+    askCard.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    draftBtn.focus({ preventScroll: true });
   });
   var cov = { s: 0, b: 0, i: 0 }, total = 0;
   QS.forEach(function (q) { q.p.forEach(function (k) { cov[k]++; total++; }); });
   var COLORS = { s: 'var(--blue)', b: 'var(--amber)', i: 'var(--green)' };
-  var TARGET = { s: 40, b: 35, i: 25 };
   document.getElementById('coverage').innerHTML = ['s', 'b', 'i'].map(function (k) {
     var pct = Math.round(cov[k] / total * 100);
-    return '<div class="cov-row"><span class="chip ' + k + '">' + CHIP[k][1] + '</span><div class="bar"><span style="width:' + pct + '%;background:' + COLORS[k] + '"></span></div><span class="v num">' + pct + '% · ' + TARGET[k] + '%</span></div>';
-  }).join('') + '<div class="cov-row"><span></span><span class="label" style="font-size:12px">this survey · suggested</span><span></span></div>';
+    return '<div class="cov-row"><span class="chip ' + k + '">' + CHIP[k][1] + '</span><div class="bar"><span style="width:' + pct + '%;background:' + COLORS[k] + '"></span></div><span class="v num">' + pct + '%</span></div>';
+  }).join('');
 
   /* ── Step 3: sample customers (fixed sample outcomes; no scoring logic in this page) ── */
   var PRESETS = {
