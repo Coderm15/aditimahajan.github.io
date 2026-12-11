@@ -939,14 +939,26 @@ footer { border-top: 1px solid var(--b1); padding-block: 20px 28px; color: var(-
 </script>
 
 <script>
+  /* Analytics (Google Analytics 4). Visits are counted as page views. For each visit this also sends
+     the number of clicks and the active time (seconds the page was on screen with activity in the last minute),
+     in one "demo_visit_summary" event when the visitor closes the page or switches away. */
   (function () {
-    document.addEventListener('click', function (e) {
-      if (typeof gtag !== 'function') return;
-      var p = e.target.closest('.preset');
-      if (p) { gtag('event', 'demo_sample_customer', { sample: p.dataset.preset }); return; }
-      var a = e.target.closest('a[href]');
-      if (a && (a.getAttribute('href') || '').indexOf('bolobit.io') !== -1) gtag('event', 'live_product_open', { source: 'demo' });
+    var clicks = 0, active = 0, lastInput = Date.now(), IDLE_MS = 60000;
+    function input() { lastInput = Date.now(); }
+    ['pointerdown', 'keydown', 'scroll', 'pointermove', 'touchstart'].forEach(function (t) {
+      window.addEventListener(t, input, { passive: true, capture: true });
     });
+    document.addEventListener('click', function () { clicks += 1; }, true);
+    setInterval(function () {
+      if (document.visibilityState === 'visible' && Date.now() - lastInput < IDLE_MS) active += 1;
+    }, 1000);
+    function flush() {
+      if (typeof gtag !== 'function' || (!clicks && !active)) return;
+      gtag('event', 'demo_visit_summary', { clicks: clicks, active_seconds: active });
+      clicks = 0; active = 0;
+    }
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flush(); });
+    window.addEventListener('pagehide', flush);
   })();
 </script>
 </body>
