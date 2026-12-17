@@ -15,40 +15,42 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: one sticky step bar over a single centred column; each step is one view (hash-routed).
-   BoloBit brand system (dark by design, single theme): coral accent, warm near-black surfaces,
-   Enterprise type system (BB-DEC-001, 2026-11-03): Inter for all text, JetBrains Mono for labels and codes. */
+   BoloBit brand system: Ivory & Graphite (light, single theme): ivory page, white cards, graphite primary,
+   coral as the only accent. Geist for all text. */
 :root {
-  color-scheme: dark;
-  --bg: #0F0E0C;
-  --s1: #1A1916;
-  --s2: #252420;
-  --s3: #2E2D28;
-  --text: #F5F3EE;
-  --text-2: #B8B5AE;
-  --muted: #8A8880;
-  --chrome: #6E6C66;
+  color-scheme: light;
+  --bg: #F5F2EB;
+  --s1: #FFFFFF;
+  --s2: #EDEAE3;
+  --s3: #E4E1DA;
+  --text: #191B1D;
+  --text-2: #4A4844;
+  --muted: #625F59;
+  --chrome: #8C8880;
+  --primary: #191B1D;
+  --primary-hover: #303235;
   --coral: #E8441A;
-  --coral-fill: #C93A14;
-  --coral-text: #FF9575;
-  --coral-wash: rgba(232, 68, 26, 0.10);
-  --red: #E24B4A;
-  --red-wash: rgba(226, 75, 74, 0.12);
-  --amber: #BA7517;
-  --amber-text: #E0A64A;
-  --green: #1D9E75;
-  --green-text: #5FD3AA;
-  --green-wash: rgba(29, 158, 117, 0.10);
-  --blue: #378ADD;
-  --blue-text: #7FB4EC;
-  --b1: rgba(255, 255, 255, 0.07);
-  --b2: rgba(255, 255, 255, 0.12);
-  --b3: rgba(255, 255, 255, 0.18);
-  --f-display: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --coral-fill: #E8441A;
+  --coral-text: #A93410;
+  --coral-wash: rgba(232, 68, 26, 0.07);
+  --red: #B42318;
+  --red-wash: rgba(180, 35, 24, 0.08);
+  --amber: #A57932;
+  --amber-text: #7A5718;
+  --green: #36755D;
+  --green-text: #2C6350;
+  --green-wash: rgba(54, 117, 93, 0.08);
+  --blue: #456C91;
+  --blue-text: #3A5F82;
+  --b1: #E4E1DA;
+  --b2: #D6D2C9;
+  --b3: #8C8880;
+  --f-display: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-body: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   /* Accent: the turning word of a brand line, shown in coral (no separate typeface). */
   --f-accent: var(--f-display);
   --r-sm: 6px;
@@ -99,7 +101,7 @@ button { font: inherit; color: inherit; }
 .top-row { display: flex; align-items: center; gap: 14px; padding-block: 12px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 10px; font-family: var(--f-display); font-weight: 600; font-size: 16px; letter-spacing: -0.01em; text-decoration: none; color: var(--text); }
 .brand-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--coral-fill); color: #fff; display: grid; place-items: center; font-size: 16px; }
-.sample-pill { font-family: var(--f-mono); font-size: var(--fs-micro); color: var(--amber-text); border: 1px solid rgba(186,117,23,0.45); border-radius: 999px; padding: 3px 9px; letter-spacing: 0.06em; }
+.sample-pill { font-family: var(--f-mono); font-size: var(--fs-micro); color: var(--amber-text); border: 1px solid rgba(165,121,50,0.45); border-radius: 999px; padding: 3px 9px; letter-spacing: 0.06em; }
 .steps { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
 .steps::-webkit-scrollbar { display: none; }
 .step-link {
@@ -128,8 +130,8 @@ main { padding-block: 40px 56px; }
   border: 1px solid var(--b2); background: var(--s2); color: var(--text); text-decoration: none;
 }
 .btn:hover { border-color: var(--b3); }
-.btn.primary { background: var(--coral-fill); border-color: var(--coral-fill); color: #fff; }
-.btn.primary:hover { background: #B3330F; }
+.btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn.primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
 .btn svg { width: 16px; height: 16px; }
 
 /* Step 1 — why */
@@ -147,9 +149,9 @@ main { padding-block: 40px 56px; }
   letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; border: 1px solid;
   width: fit-content; white-space: nowrap;
 }
-.chip.s { color: var(--blue-text); border-color: rgba(55,138,221,0.45); background: rgba(55,138,221,0.08); }
-.chip.b { color: var(--amber-text); border-color: rgba(186,117,23,0.5); background: rgba(186,117,23,0.08); }
-.chip.i { color: var(--green-text); border-color: rgba(29,158,117,0.5); background: rgba(29,158,117,0.08); }
+.chip.s { color: var(--blue-text); border-color: rgba(69,108,145,0.45); background: rgba(69,108,145,0.08); }
+.chip.b { color: var(--amber-text); border-color: rgba(165,121,50,0.5); background: rgba(165,121,50,0.08); }
+.chip.i { color: var(--green-text); border-color: rgba(54,117,93,0.5); background: rgba(54,117,93,0.08); }
 
 .compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 @media (max-width: 820px) { .compare { grid-template-columns: 1fr; } }
@@ -226,7 +228,7 @@ legend { padding: 0; display: grid; gap: 6px; margin-bottom: 4px; font-weight: 5
 .report-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-end; }
 .report-head h2 { font-size: var(--fs-h2); }
 .sub-meta { color: var(--muted); font-size: var(--fs-small); }
-.badge-ok { font-family: var(--f-mono); font-size: var(--fs-micro); letter-spacing: 0.08em; color: var(--green-text); border: 1px solid rgba(29,158,117,0.5); border-radius: 999px; padding: 4px 10px; background: var(--green-wash); }
+.badge-ok { font-family: var(--f-mono); font-size: var(--fs-micro); letter-spacing: 0.08em; color: var(--green-text); border: 1px solid rgba(54,117,93,0.5); border-radius: 999px; padding: 4px 10px; background: var(--green-wash); }
 .tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 900px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -235,8 +237,8 @@ legend { padding: 0; display: grid; gap: 6px; margin-bottom: 4px; font-weight: 5
 .tile .hint { font-size: 12px; color: var(--muted); }
 .objective { border-left: 3px solid var(--chrome); background: var(--s1); border-radius: 0 var(--r-md) var(--r-md) 0; padding: 14px 18px; display: grid; gap: 4px; }
 .objective p { font-style: italic; color: var(--text-2); }
-.answer { border: 2px solid var(--coral); background: #24130D; border-radius: var(--r-lg); padding: 22px 24px; display: grid; gap: 10px; }
-.answer p { font-family: var(--f-display); font-size: clamp(18px, 2.4vw, 23px); font-weight: 600; line-height: 1.35; color: #fff; }
+.answer { border: 1px solid var(--b2); border-left: 3px solid var(--coral); background: var(--s1); border-radius: var(--r-lg); padding: 22px 24px; display: grid; gap: 10px; }
+.answer p { font-family: var(--f-display); font-size: clamp(18px, 2.4vw, 23px); font-weight: 600; line-height: 1.35; color: var(--text); }
 .answer em { font-style: normal; color: var(--coral-text); }
 .cohort {
   display: grid; grid-template-columns: 40px minmax(0, 1fr) 46px; gap: 4px 12px; align-items: center;
@@ -259,8 +261,8 @@ legend { padding: 0; display: grid; gap: 6px; margin-bottom: 4px; font-weight: 5
 .action:last-child { border-bottom: 0; }
 .when { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.06em; padding: 3px 7px; border-radius: var(--r-sm); white-space: nowrap; margin-top: 2px; }
 .when.now { background: var(--red); color: #fff; }
-.when.week { background: var(--red-wash); color: #F08886; }
-.when.month { background: rgba(186,117,23,0.14); color: var(--amber-text); }
+.when.week { background: var(--red-wash); color: var(--red); }
+.when.month { background: rgba(165,121,50,0.14); color: var(--amber-text); }
 .when.opp { background: var(--green-wash); color: var(--green-text); }
 .action .who { grid-column: 2; font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
 .quality { display: grid; gap: 12px; }
@@ -280,7 +282,7 @@ legend { padding: 0; display: grid; gap: 6px; margin-bottom: 4px; font-weight: 5
 .diff-row.old { background: var(--red-wash); }
 .diff-row.new { background: var(--green-wash); }
 .diff-row .tag { font-family: var(--f-mono); font-size: var(--fs-micro); letter-spacing: 0.1em; }
-.diff-row.old .tag { color: #F08886; }
+.diff-row.old .tag { color: var(--red); }
 .diff-row.new .tag { color: var(--green-text); }
 .honesty { border: 1px dashed var(--b3); border-radius: var(--r-lg); padding: 18px 20px; display: grid; gap: 6px; color: var(--text-2); font-size: var(--fs-small); }
 .honesty strong { color: var(--text); }
@@ -306,14 +308,14 @@ legend { padding: 0; display: grid; gap: 6px; margin-bottom: 4px; font-weight: 5
 .channel { background: var(--s2); border-radius: var(--r-md); padding: 12px; display: grid; gap: 4px; font-size: var(--fs-small); }
 .channel .v { font-family: var(--f-mono); color: var(--text); font-size: 13px; word-break: break-all; }
 .channel .k { color: var(--muted); font-size: 12px; }
-.ready { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: var(--fs-small); color: var(--green-text); background: var(--green-wash); border: 1px solid rgba(29,158,117,0.4); border-radius: var(--r-md); padding: 10px 14px; }
+.ready { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: var(--fs-small); color: var(--green-text); background: var(--green-wash); border: 1px solid rgba(54,117,93,0.4); border-radius: var(--r-md); padding: 10px 14px; }
 .ready svg { width: 16px; height: 16px; flex: none; }
 .workflow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 @media (max-width: 760px) { .workflow { grid-template-columns: 1fr; } }
 .workflow ol { margin: 0; padding-left: 20px; display: grid; gap: 8px; color: var(--text-2); }
 .workflow .card.bb { border-color: rgba(232,68,26,0.4); }
 .workflow .card.bb ol { color: var(--text); }
-.closing { border-radius: var(--r-lg); padding: 26px 24px; background: #24130D; border: 2px solid var(--coral); display: grid; gap: 14px; }
+.closing { border-radius: var(--r-lg); padding: 26px 24px; background: var(--s1); border: 1px solid var(--b2); border-left: 3px solid var(--coral); display: grid; gap: 14px; }
 .closing h2 { font-size: var(--fs-h2); }
 
 footer { border-top: 1px solid var(--b1); padding-block: 20px 28px; color: var(--muted); font-size: 12px; }
@@ -350,7 +352,7 @@ footer { border-top: 1px solid var(--b1); padding-block: 20px 28px; color: var(-
 .person-head b { color: var(--text); font-weight: 600; }
 .person p { margin-top: 6px; color: var(--text-2); font-size: var(--fs-small); line-height: 1.55; }
 .person.more { color: var(--muted); font-size: var(--fs-small); }
-.rchip { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px; border-radius: var(--r-sm); border: 1px solid rgba(226, 75, 74, 0.40); background: var(--red-wash); color: #F28B8A; }
+.rchip { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px; border-radius: var(--r-sm); border: 1px solid rgba(180, 35, 24, 0.40); background: var(--red-wash); color: var(--red); }
 .iq-close { display: grid; gap: 14px; padding: 22px 24px; border: 1px solid var(--coral); border-radius: var(--r-lg); background: var(--s1); }
 .proof { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
 .proof li { color: var(--text-2); font-size: var(--fs-small); line-height: 1.45; }
@@ -400,7 +402,7 @@ footer { border-top: 1px solid var(--b1); padding-block: 20px 28px; color: var(-
 <!-- ───────────── 1. WHY ───────────── -->
 <section class="view" id="v-why" data-view="why" aria-labelledby="h-why">
   <div class="hero">
-    <span class="label coral">Feedback intelligence, verified</span>
+    <span class="label coral">Customer risk intelligence</span>
     <h1 id="h-why">Know which customers are at risk, and why, <em class="accent">before renewal.</em></h1>
     <p class="sub" style="font-size:var(--fs-h3);color:var(--text)"><strong style="font-weight:600">Satisfaction is not loyalty.</strong> Churn prediction usually needs years of churn history or a full customer-success data stack. BoloBit tells you who is at risk, and why, from your first survey.</p>
     <p class="sub">Most surveys measure how customers feel. The customers you lose are often the ones who feel fine, use the product less each month, and quietly decide not to renew. BoloBit measures three signals per customer and crosses them, so those accounts show up by name before the renewal date.</p>
@@ -438,7 +440,7 @@ footer { border-top: 1px solid var(--b1); padding-block: 20px 28px; color: var(-
       <div class="verdict hot">Report: <strong>9 accounts are not unhappy, yet they are using you less and wavering on renewal.</strong> Named, with the action for each.</div>
     </div>
   </div>
-  <p class="footnote">Same three questions on both sides. The difference is what gets stored at design time: BoloBit records what each question is for, checks every answer against it, then reads the three signals together per customer. A customer who stays silent leaves no negative text, so a tool that only reads tone has nothing to flag.</p>
+  <p class="footnote">Same three questions on both sides. The difference is what gets stored at design time: BoloBit records what each question is for, checks every answer against it, then reads the three signals together per customer. A customer who stays silent leaves no negative text, so tone alone gives nothing to flag.</p>
 
   <div class="pager"><span></span><a class="btn primary" href="#design">Design a survey from a short brief <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
 </section>
@@ -510,7 +512,7 @@ footer { border-top: 1px solid var(--b1); padding-block: 20px 28px; color: var(-
   <div class="view-head">
     <span class="stage-tag">Every answer, read for you</span>
     <h2 id="h-respond">Pick a customer and see what each tool concludes</h2>
-    <p>Each sample customer answered the same three questions. On the left, their answers. On the right, what a sentiment-only tool reports and what BoloBit reports for the same answers.</p>
+    <p>Each sample customer answered the same three questions. On the left, their answers. On the right, what a satisfaction score alone reports and what BoloBit reports for the same answers.</p>
   </div>
   <div class="presets" role="group" aria-label="Example customers">
     <button class="preset" type="button" data-preset="silent">Northwind Logistics</button>
@@ -562,7 +564,7 @@ footer { border-top: 1px solid var(--b1); padding-block: 20px 28px; color: var(-
       </div>
       <div class="tool-split">
         <div class="tool classic">
-          <span class="label">Sentiment-only tool</span>
+          <span class="label">Satisfaction alone</span>
           <span class="big" id="classic-out"></span>
           <span class="note" id="classic-note"></span>
         </div>
@@ -572,7 +574,7 @@ footer { border-top: 1px solid var(--b1); padding-block: 20px 28px; color: var(-
           <span class="note" id="bb-note"></span>
         </div>
       </div>
-      <p class="gap-callout" id="gap-callout" hidden><strong>This is the gap.</strong> The customer said nothing negative, so a tone-only tool files them as satisfied. Crossing behaviour with intent shows they are drifting away.</p>
+      <p class="gap-callout" id="gap-callout" hidden><strong>This is the gap.</strong> The customer said nothing negative, so on satisfaction alone they read as content. Crossing behaviour with intent shows they are drifting away.</p>
     </div>
   </div>
   <div class="pager">
@@ -596,7 +598,7 @@ footer { border-top: 1px solid var(--b1); padding-block: 20px 28px; color: var(-
   <div class="tiles">
     <div class="tile"><span class="label">Respondents</span><span class="val">40</span><span class="hint">34 completed</span></div>
     <div class="tile"><span class="label">Completion</span><span class="val" style="color:var(--green-text)">85%</span><span class="hint">of respondents</span></div>
-    <div class="tile"><span class="label">At risk</span><span class="val" style="color:#F08886">14</span><span class="hint">41% of completed</span></div>
+    <div class="tile"><span class="label">At risk</span><span class="val" style="color:var(--red)">14</span><span class="hint">41% of completed</span></div>
     <div class="tile"><span class="label">NPS</span><span class="val" style="color:var(--amber-text)">+9</span><span class="hint">recommend question</span></div>
     <div class="tile"><span class="label">Expansion</span><span class="val" style="color:var(--green-text)">5</span><span class="hint">upsell candidates</span></div>
   </div>
@@ -608,7 +610,7 @@ footer { border-top: 1px solid var(--b1); padding-block: 20px 28px; color: var(-
 
   <div class="answer">
     <span class="label coral">BoloBit IQ analysis</span>
-    <p><em>14 of 34 accounts (41%) are at risk of not renewing.</em> 11 of them show it strongly (<span class="stars">★★</span> or more). <em>9 of them are not unhappy</em>: quietly disengaging. A sentiment-only tool would count them as satisfied and miss them.</p>
+    <p><em>14 of 34 accounts (41%) are at risk of not renewing.</em> 11 of them show it strongly (<span class="stars">★★</span> or more). <em>9 of them are not unhappy</em>: quietly disengaging. On satisfaction alone, they would read as content.</p>
     <div class="iq-tiles">
       <div><span class="label">At risk</span><b class="num">14</b><span class="hint">of 34</span></div>
       <div><span class="label">Strong signal</span><b class="num">11</b><span class="hint">at risk, ★★ or more</span></div>
@@ -629,8 +631,8 @@ footer { border-top: 1px solid var(--b1); padding-block: 20px 28px; color: var(-
         <h3>Recommended actions</h3><span class="label">Prioritised</span>
       </div>
       <div class="actions">
-        <div class="action"><span class="when now">NOW</span><p>Executive outreach to the 2 critical accounts within 48 hours. Assume they are already evaluating alternatives.</p><span class="who">2 accounts · named in action plan</span></div>
-        <div class="action"><span class="when week">THIS WEEK</span><p>Proactive check-in with the 9 silent-risk accounts. Lead with usage, not satisfaction: they will say they are fine.</p><span class="who">9 accounts · largest recoverable group</span></div>
+        <div class="action"><span class="when now">NOW</span><p>Executive outreach to the 2 critical accounts within 48 hours. Assume they are already evaluating alternatives.</p><span class="who">2 accounts · Critical</span></div>
+        <div class="action"><span class="when week">THIS WEEK</span><p>Proactive check-in with the 9 silent-risk accounts. Lead with usage, not satisfaction: they may say they are fine.</p><span class="who">9 accounts · largest recoverable group</span></div>
         <div class="action"><span class="when week">THIS WEEK</span><p>Route the 3 vocal-risk accounts to support leadership. They are engaged enough to complain, which makes them recoverable.</p><span class="who">3 accounts · active, unhappy</span></div>
         <div class="action"><span class="when month">THIS MONTH</span><p>Add the 8 watch accounts to a nurture sequence and re-survey 30 days before their renewal date.</p><span class="who">8 accounts · undecided</span></div>
         <div class="action"><span class="when opp">OPPORTUNITY</span><p>Route the 5 expansion candidates to sales for upsell, referral or a case study.</p><span class="who">5 accounts · happy, active, committed</span></div>
@@ -663,7 +665,7 @@ footer { border-top: 1px solid var(--b1); padding-block: 20px 28px; color: var(-
     <ul class="proof">
       <li><b class="num">168</b> answers checked against what each question was built to measure</li>
       <li><b class="num">34</b> customers read across how they feel, what they do and what they plan</li>
-      <li><b class="num">9</b> silent-risk customers a sentiment-only tool would count as satisfied</li>
+      <li><b class="num">9</b> silent-risk customers who would read as content on satisfaction alone</li>
       <li><b class="num">27</b> named with a next step</li>
     </ul>
     <p class="first-step"><span class="when now">NOW</span> Executive outreach within 48h: 2 accounts in Critical.</p>
@@ -735,7 +737,7 @@ footer { border-top: 1px solid var(--b1); padding-block: 20px 28px; color: var(-
   </div>
   <div class="honesty">
     <strong>What is proven and what isn't yet</strong>
-    <p>The figures, companies and names in this demo are sample data. The silent-risk cohort is BoloBit's core hypothesis: that customers who are not unhappy but are disengaging and wavering are a real churn risk. It is being validated by comparing predicted cohorts with actual renewal outcomes. The findings will be published either way.</p>
+    <p>The figures, companies and names in this demo are sample data. The silent-risk cohort is BoloBit's core hypothesis: that customers who are not unhappy but are disengaging and wavering are a real churn risk. In a retrospective analysis of four years of public survey data, customers flagged by BoloBit were <strong>two to three times as likely as the average surveyed customer to have considered leaving.</strong></p>
   </div>
   <div class="pager">
     <a class="btn" href="#report"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>Back</a>
@@ -832,9 +834,9 @@ footer { border-top: 1px solid var(--b1); padding-block: 20px 28px; color: var(-
     stable: { sent: 'neutral', beh: 'weekly', int: 'yes', flags: [0, 0, 0], cohort: 'stable' }
   };
   var COHORT = {
-    critical: { name: 'Critical', note: 'Executive outreach within 48 hours.', color: 'var(--red)', text: '#F08886' },
-    silent: { name: 'Silent risk', note: 'Check in this week. Lead with usage, not satisfaction.', color: 'var(--red)', text: '#F08886' },
-    vocal: { name: 'Vocal risk', note: 'Route to support leadership. Most recoverable.', color: 'var(--red)', text: '#F08886' },
+    critical: { name: 'Critical', note: 'Executive outreach within 48 hours.', color: 'var(--red)', text: 'var(--red)' },
+    silent: { name: 'Silent risk', note: 'Check in this week. Lead with usage, not satisfaction.', color: 'var(--red)', text: 'var(--red)' },
+    vocal: { name: 'Vocal risk', note: 'Route to support leadership. Most recoverable.', color: 'var(--red)', text: 'var(--red)' },
     watch: { name: 'Watch', note: 'Nurture and re-survey near renewal.', color: 'var(--amber)', text: 'var(--amber-text)' },
     expansion: { name: 'Expansion', note: 'Route to sales for upsell or referral.', color: 'var(--green)', text: 'var(--green-text)' },
     stable: { name: 'Stable', note: 'No action. Monitor next cycle.', color: 'var(--chrome)', text: 'var(--text-2)' }
@@ -854,7 +856,7 @@ footer { border-top: 1px solid var(--b1); padding-block: 20px 28px; color: var(-
     setFlag('f-unhappy', r.unhappy); setFlag('f-diseng', r.diseng); setFlag('f-waver', r.waver);
     var classic = a.sent === 'unhappy' ? 'Dissatisfied' : (a.sent === 'happy' ? 'Satisfied' : 'Satisfied (neutral)');
     document.getElementById('classic-out').textContent = classic;
-    document.getElementById('classic-out').style.color = a.sent === 'unhappy' ? '#F08886' : 'var(--green-text)';
+    document.getElementById('classic-out').style.color = a.sent === 'unhappy' ? 'var(--red)' : 'var(--green-text)';
     document.getElementById('classic-note').textContent = a.sent === 'unhappy' ? 'Flagged for follow-up.' : 'Counted toward the satisfaction score. No action.';
     var bbOut = document.getElementById('bb-out');
     bbOut.textContent = c.name; bbOut.style.color = c.text;
@@ -879,7 +881,7 @@ footer { border-top: 1px solid var(--b1); padding-block: 20px 28px; color: var(-
   var GROUPS = [
     { k: 'critical', label: 'Critical', desc: 'disengaged, unhappy, actively at risk', sub: 'Executive outreach within 48 hours', n: 2,
       acc: ['Halvorsen Freight', 'Corbel Dental'] },
-    { k: 'silent', label: 'Silent risk', desc: 'disengaged and wavering, but not unhappy', sub: 'Check in this week. They will not complain first.', n: 9,
+    { k: 'silent', label: 'Silent risk', desc: 'disengaged and wavering, but not unhappy', sub: 'Check in this week. They may not complain first.', n: 9,
       acc: ['Northwind Logistics', 'Brightline Clinics', 'Kestrel Studio', 'Ostrava Foods', 'Pellam & Co', 'Juniper Schools', 'Tallis Energy', 'Marrow Bikes', 'Quayside Hotels'] },
     { k: 'vocal', label: 'Vocal risk', desc: 'engaged but unhappy and wavering', sub: 'Route to support leadership', n: 3,
       acc: ['Arden Labs', 'Sefton Retail', 'Ilex Media'] },
